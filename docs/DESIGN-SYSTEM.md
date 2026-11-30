@@ -29,12 +29,12 @@ Na homepage, substitua `internal.css` por `home.css`. Em Serviços, carregue `se
 As fontes são locais e declaradas em `tokens.css`:
 
 - `var(--font-sans)`: **Plus Jakarta Sans**, fonte principal de texto, navegação, interface e títulos.
-- `var(--font-editorial)`: **Editor**, usada para ênfase editorial, normalmente em `<em>`. Fonte estática (não variável); só os pesos 400 e 700 em itálico estão embarcados, pois é o único uso real no CSS. Licença "Personal Use Only" (BeFonts) — ver `assets/fonts/Editor-BeFonts-License.txt`; obter licença comercial antes da publicação definitiva no domínio oficial.
+- A ênfase editorial usa **Editor** por meio de `var(--font-editorial)`, normalmente em `<em>`. Os arquivos locais cobrem os pesos itálicos 400, 700 e 800. “Negócios” no título de Estrutura usa Extrabold Italic (800). A licença do protótipo está em `assets/fonts/Editor-BeFonts-License.txt`. A publicação definitiva no domínio oficial exige licença comercial.
 - `var(--font-brand-credit)`: **VT323**, reservada à assinatura “2P Growth Lab” no rodapé.
 
-Os intervalos de peso carregados estão definidos nos blocos `@font-face` de `tokens.css`. Os componentes atuais usam os tokens 400 e 700; use os tokens de família, sem repetir listas de fallback em componentes.
+Os pesos carregados estão definidos nos blocos `@font-face` de `tokens.css`. Use os tokens de família para compartilhar as listas de fallback.
 
-Use `--font-weight-regular` (400) e `--font-weight-bold` (700) nos componentes. Se outro peso for necessário, adicione um token explícito e confirme que o arquivo local o oferece; não dependa de síntese do navegador.
+Use `--font-weight-regular` (400), `--font-weight-bold` (700) e `--font-weight-extrabold` (800) com famílias que ofereçam esses pesos.
 
 Padrão de título editorial:
 

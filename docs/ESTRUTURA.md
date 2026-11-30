@@ -113,7 +113,7 @@ Cada documento deve ter `<body data-page="slug-da-rota">` e `<main id="conteudo"
 
 Os HTMLs usam caminhos absolutos a partir da raiz, como `/assets/logo.svg` e `/assets/css/site.css`. Por isso, o projeto deve ser servido por HTTP com a raiz do repositório como document root; abrir um HTML diretamente com `file://` não reproduz o ambiente correto.
 
-- `assets/fonts/`: Plus Jakarta Sans e VT323 em WOFF2, com as respectivas licenças SIL OFL 1.1; Editor (itálico 400/700) em WOFF2, com licença "Personal Use Only" da BeFonts — ver `Editor-BeFonts-License.txt`.
+- `assets/fonts/` contém os arquivos WOFF2 de Plus Jakarta Sans, Inter e VT323, com suas licenças SIL OFL 1.1. A família Editor inclui os pesos itálicos 400, 700 e 800 e a licença "Personal Use Only" em `Editor-BeFonts-License.txt`.
 - `assets/icons/`: iconografia SVG.
 - `assets/images/`: imagens da homepage, cases, blog, clientes e decoração.
 - `assets/logo.svg`: assinatura principal.
