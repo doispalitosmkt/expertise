@@ -3,6 +3,32 @@
 
   const cases = [
     {
+      slug: "terra-na-parada",
+      title: "Terra na Parada LGBTQIA+",
+      client: "Terra",
+      nucleus: "eventos",
+      nucleusLabel: "Ativação",
+      type: "Ativação cultural",
+      location: "São Paulo",
+      lead: "Diversidade, inclusão e marca em um encontro na Parada LGBTQIA+ de São Paulo.",
+      body: ["O Terra participou da Parada LGBTQIA+ em São Paulo com uma ativação que aproximou a marca do público do evento."],
+      facts: [],
+      images: ["/assets/images/cases/terra-na-parada.webp"]
+    },
+    {
+      slug: "lancamento-itaipava-premium",
+      title: "Itaipava Premium",
+      client: "Grupo Petrópolis",
+      nucleus: "eventos",
+      nucleusLabel: "Eventos",
+      type: "Lançamento de produto",
+      location: "Casa das Caldeiras, São Paulo",
+      lead: "Um lançamento que reuniu a equipe de vendas e seus clientes na Casa das Caldeiras.",
+      body: ["A Expertise criou um evento para apresentar a Itaipava Premium e aproximar o time comercial do Grupo Petrópolis dos proprietários de bares. A programação reuniu cenografia, show e coquetel."],
+      facts: [{ value: "200", label: "proprietários de bares, além de seus acompanhantes" }],
+      images: ["/assets/images/cases/itaipava-lancamento.webp"]
+    },
+    {
       slug: "vivo-rio-pro-wsl",
       title: "Vivo Rio Pro / WSL",
       client: "Vivo",
@@ -658,7 +684,7 @@
     },
     {
       slug: "adrenalina-egito",
-      title: "Adrenalina Egito",
+      title: "VW Oásis de Campeões",
       client: "Volkswagen",
       nucleus: "viagens",
       nucleusLabel: "Viagens de incentivo",

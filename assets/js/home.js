@@ -2,27 +2,16 @@
   const body = document.body;
   const progress = document.getElementById("progress");
   const intro = document.querySelector(".home-intro");
-  const heroWords = document.querySelector("[data-hero-words]");
-  const words = (heroWords?.dataset.heroWords || "").split("|").map((word) => word.trim()).filter(Boolean);
   const motionToggle = document.querySelector("[data-motion-toggle]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const listeners = new AbortController();
   const counters = new Map();
   let frameRequest = 0;
-  let wordTimer = 0;
   let introTimer = 0;
-  let pageActive = true;
   let pausedByUser = false;
-  let wordsVisible = !!heroWords && heroWords.getBoundingClientRect().bottom > 0 && heroWords.getBoundingClientRect().top < window.innerHeight;
-  let wordIndex = 0;
-  let wordLayer = heroWords?.querySelector(".hero-word-layer");
-  let wordTransition = null;
-  const supportsWordMotion = !!wordLayer && words.length > 1 && "IntersectionObserver" in window && typeof wordLayer.animate === "function";
-
   const endIntro = () => {
     clearTimeout(introTimer);
     body.classList.remove("intro-active");
-    syncWords();
   };
 
   const finishCounters = () => {
@@ -54,78 +43,47 @@
     if (!frameRequest) frameRequest = window.requestAnimationFrame(update);
   };
 
-  const populateWord = (layer, word) => {
-    const letters = document.createDocumentFragment();
-    Array.from(word).forEach((letter) => {
-      const span = document.createElement("span");
-      span.className = "hero-word-letter";
-      span.textContent = letter;
-      letters.append(span);
-    });
-    layer.replaceChildren(letters);
-    layer.setAttribute("aria-hidden", "true");
-  };
+  const projectFilters = document.querySelector(".project-filters");
+  const moreProjects = document.querySelector(".projects-more");
+  const projectGrid = document.getElementById("cases-em-destaque");
+  if (projectFilters && moreProjects && projectGrid) {
+    const buttons = [...projectFilters.querySelectorAll("[data-project-filter]")];
+    const cards = [...projectGrid.querySelectorAll("[data-categories]")];
+    const count = document.querySelector("[data-project-count]");
+    let category = "todos";
 
-  const settleWord = () => {
-    if (!wordTransition) return;
-    const transition = wordTransition;
-    wordTransition = null;
-    wordLayer.remove();
-    wordLayer = transition.incoming;
-    wordIndex = transition.index;
-    transition.animations.forEach((animation) => animation.cancel());
-  };
-
-  const wordsCanMove = () => supportsWordMotion && pageActive && wordsVisible && !document.hidden && !pausedByUser && !reducedMotion.matches && !body.classList.contains("intro-active");
-
-  const swapWord = () => {
-    wordTimer = 0;
-    if (!wordsCanMove() || wordTransition) return;
-    const incoming = document.createElement("span");
-    incoming.className = "hero-word-layer";
-    const index = (wordIndex + 1) % words.length;
-    populateWord(incoming, words[index]);
-    heroWords.append(incoming);
-    const animateLetters = (layer, entering) => [...layer.children].map((letter, position) => letter.animate([
-      { transform: entering ? "translateY(110%)" : "translateY(0)", opacity: entering ? 0 : 1 },
-      { transform: entering ? "translateY(0)" : "translateY(-110%)", opacity: entering ? 1 : 0 },
-    ], {
-      duration: 300,
-      delay: position * 22,
-      easing: "cubic-bezier(.22,.61,.36,1)",
-      fill: "both",
-    }));
-    const transition = {
-      incoming,
-      index,
-      animations: [...animateLetters(wordLayer, false), ...animateLetters(incoming, true)],
-    };
-    wordTransition = transition;
-    Promise.all(transition.animations.map((animation) => animation.finished)).then(() => {
-      if (wordTransition !== transition) return;
-      settleWord();
-      syncWords();
-    }).catch(() => {
-      // Cancellation follows a synchronous settle when motion is paused or hidden.
-    });
-  };
-
-  const syncWords = () => {
-    clearTimeout(wordTimer);
-    wordTimer = 0;
-    if (!supportsWordMotion) return;
-    if (!wordsCanMove()) {
-      settleWord();
-      if (reducedMotion.matches && wordIndex !== 0) {
-        wordIndex = 0;
-        populateWord(wordLayer, words[0]);
+    const showCategory = (value) => {
+      category = value;
+      let matched = 0;
+      cards.forEach((card) => {
+        card.hidden = value !== "todos" && !card.dataset.categories.split(" ").includes(value);
+        if (!card.hidden) matched++;
+      });
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.projectFilter === value)));
+      if (count) {
+        const visible = moreProjects.open ? matched : Math.min(4, matched);
+        count.textContent = visible === 1 ? "1 case exibido" : visible + " cases exibidos";
       }
-      return;
-    }
-    if (!wordTransition) wordTimer = window.setTimeout(swapWord, 3600);
-  };
+    };
 
-  if (supportsWordMotion) populateWord(wordLayer, words[0]);
+    projectFilters.hidden = false;
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      moreProjects.open = true;
+      showCategory(button.dataset.projectFilter);
+    }));
+    moreProjects.addEventListener("toggle", () => showCategory(moreProjects.open ? category : "todos"));
+    const revealLinkedProject = () => {
+      const heading = document.getElementById(location.hash.slice(1));
+      if (!heading || !projectGrid.contains(heading) || !heading.closest(".case-card")) return;
+      moreProjects.open = true;
+      showCategory("todos");
+      heading.scrollIntoView({ block: "nearest" });
+    };
+    window.addEventListener("hashchange", revealLinkedProject);
+    revealLinkedProject();
+  }
+
+
 
   const syncMotion = () => {
     const paused = pausedByUser || reducedMotion.matches;
@@ -144,19 +102,10 @@
       finishCounters();
     }
     document.dispatchEvent(new CustomEvent("expertise:motionchange", { detail: { paused } }));
-    syncWords();
   };
 
-  let wordObserver;
   let counterObserver;
   if ("IntersectionObserver" in window) {
-    if (supportsWordMotion) {
-      wordObserver = new IntersectionObserver(([entry]) => {
-        wordsVisible = entry.isIntersecting;
-        syncWords();
-      });
-      wordObserver.observe(heroWords);
-    }
     counterObserver = new IntersectionObserver((entries) => {
       entries.forEach(({ target: element, isIntersecting }) => {
         if (!isIntersecting) return;
@@ -193,24 +142,19 @@
       endIntro();
       finishCounters();
     }
-    syncWords();
     requestUpdate();
   });
   listen(window, "pagehide", (event) => {
-    pageActive = false;
     endIntro();
     finishCounters();
     window.cancelAnimationFrame(frameRequest);
     frameRequest = 0;
     if (!event.persisted) {
       listeners.abort();
-      wordObserver?.disconnect();
       counterObserver?.disconnect();
     }
   });
   listen(window, "pageshow", () => {
-    pageActive = true;
-    syncWords();
     requestUpdate();
   });
 

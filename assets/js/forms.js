@@ -50,6 +50,13 @@
   document.querySelectorAll("form[data-preview-form]").forEach((form) => {
     const fields = [...form.querySelectorAll("input, select, textarea")];
     const status = form.querySelector("[data-form-status]");
+    const emailLink = form.querySelector("[data-briefing-email]");
+    const recipient = emailLink?.getAttribute("href");
+    if (emailLink) form.addEventListener("input", () => {
+      emailLink.hidden = true;
+      emailLink.setAttribute("href", recipient);
+      if (status) status.hidden = true;
+    });
 
     fields.forEach((field) => {
       field.addEventListener(field.type === "checkbox" || field.type === "file" || field.tagName === "SELECT" ? "change" : "blur", () => {
@@ -67,6 +74,14 @@
 
       if (valid) {
         status.textContent = "Os campos do briefing estão preenchidos corretamente.";
+        if (emailLink) {
+          const data = new FormData(form);
+          const lines = ["Nome: " + data.get("nome"), "E-mail: " + data.get("email")];
+          if (data.get("empresa")) lines.push("Empresa: " + data.get("empresa"));
+          lines.push("", String(data.get("mensagem")));
+          emailLink.href = recipient + "?subject=Novo%20projeto&body=" + encodeURIComponent(lines.join("\r\n"));
+          emailLink.hidden = false;
+        }
         status.focus();
       } else {
         status.textContent = "Revise os campos destacados antes de continuar.";
