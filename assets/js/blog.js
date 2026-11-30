@@ -20,7 +20,17 @@
       if (status) status.textContent = `${visible} ${visible === 1 ? "artigo exibido" : "artigos exibidos"}`;
     };
 
-    buttons.forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.blogFilter || "all")));
+    const initialCategory = new URLSearchParams(window.location.search).get("categoria");
+    if (buttons.some((button) => button.dataset.blogFilter === initialCategory)) applyFilter(initialCategory);
+
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      const value = button.dataset.blogFilter;
+      applyFilter(value);
+      const url = new URL(window.location.href);
+      if (value === "all") url.searchParams.delete("categoria");
+      else url.searchParams.set("categoria", value);
+      window.history.replaceState(window.history.state, "", url);
+    }));
   }
 
   const progress = document.querySelector("[data-article-progress]");
