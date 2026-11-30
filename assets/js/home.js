@@ -180,56 +180,6 @@
   const listen = (target, event, callback, options = {}) => {
     target.addEventListener(event, callback, { ...options, signal: listeners.signal });
   };
-  const initCaseCarousel = () => {
-    const track = document.getElementById("cases-em-destaque");
-    const controls = document.querySelector("[data-case-controls]");
-    if (!track || !controls || track.children.length < 2) return;
-
-    const previous = controls.querySelector("[data-case-prev]");
-    const next = controls.querySelector("[data-case-next]");
-    const position = controls.querySelector("[data-case-position]");
-    const slides = track.children;
-
-    const measure = () => {
-      const step = slides[1].offsetLeft - slides[0].offsetLeft;
-      const visible = Math.max(1, Math.round(track.clientWidth / step));
-      const last = Math.max(0, slides.length - visible);
-      const first = Math.max(0, Math.min(last, Math.round(track.scrollLeft / step)));
-      return { step, visible, first, last };
-    };
-
-    const updateControls = () => {
-      const { first, visible, last } = measure();
-      controls.hidden = last === 0;
-      previous.setAttribute("aria-disabled", String(first === 0));
-      next.setAttribute("aria-disabled", String(first === last));
-      const range = visible > 1 ? (first + 1) + "–" + (first + visible) : String(first + 1);
-      const label = range + " de " + slides.length;
-      if (position.textContent !== label) position.textContent = label;
-    };
-
-    const move = (offset) => {
-      const { step, first, last } = measure();
-      const target = Math.max(0, Math.min(last, first + offset));
-      track.scrollTo({ left: target * step, behavior: reducedMotion.matches || pausedByUser ? "instant" : "smooth" });
-    };
-
-    listen(previous, "click", () => move(-1));
-    listen(next, "click", () => move(1));
-    listen(track, "scroll", updateControls, { passive: true });
-    listen(window, "resize", updateControls);
-    listen(window, "pageshow", updateControls);
-    listen(track, "keydown", (event) => {
-      if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const offsets = { ArrowLeft: -1, ArrowRight: 1, Home: -slides.length, End: slides.length };
-      if (!Object.hasOwn(offsets, event.key)) return;
-      event.preventDefault();
-      move(offsets[event.key]);
-    });
-    updateControls();
-  };
-
-  initCaseCarousel();
   listen(window, "scroll", requestUpdate, { passive: true });
   listen(window, "resize", requestUpdate);
   listen(window, "load", requestUpdate);

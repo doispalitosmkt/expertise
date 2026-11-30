@@ -9,6 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { extname, join, relative, resolve, sep } from "node:path";
+import { updateProjectCards } from "./generate-projects.mjs";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -141,6 +142,8 @@ for (const entry of publicEntries) {
   if (!existsSync(source)) throw new Error(`Entrada pública ausente: ${entry}`);
   cpSync(source, join(outputDirectory, entry), { recursive: statSync(source).isDirectory() });
 }
+
+updateProjectCards(join(outputDirectory, "index.html"));
 
 let rewrittenUrls = 0;
 let protectedDocuments = 0;

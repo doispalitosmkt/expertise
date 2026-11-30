@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  window.EXPERTISE_CASES = [
+  const cases = [
     {
       slug: "vivo-rio-pro-wsl",
       title: "Vivo Rio Pro / WSL",
@@ -884,4 +884,7 @@
       }
     }
   ];
+
+  if (typeof window !== "undefined") window.EXPERTISE_CASES = cases;
+  if (typeof module !== "undefined" && module.exports) module.exports = cases;
 })();

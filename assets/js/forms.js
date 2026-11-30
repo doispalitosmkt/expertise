@@ -66,7 +66,7 @@
       status.classList.toggle("form-status--error", !valid);
 
       if (valid) {
-        status.textContent = "Pré-visualização concluída. Os dados foram validados, mas não foram enviados nem armazenados.";
+        status.textContent = "Os campos do briefing estão preenchidos corretamente.";
         status.focus();
       } else {
         status.textContent = "Revise os campos destacados antes de continuar.";
