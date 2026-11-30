@@ -23,7 +23,8 @@
   const validateField = (field) => {
     let message = "";
 
-    if (field.validity.valueMissing) {
+    const blankText = field.required && (field.type === "text" || field.type === "textarea") && !field.value.trim();
+    if (field.validity.valueMissing || blankText) {
       message = field.type === "checkbox" ? "É necessário aceitar para continuar." : "Preencha este campo.";
     } else if (field.validity.typeMismatch) {
       message = "Informe um e-mail válido.";

@@ -454,6 +454,7 @@
     const catalogTrigger = event.target.closest("[data-case-catalog-open]");
     if (catalogTrigger) {
       event.preventDefault();
+      catalogFilter = catalogTrigger.dataset.caseCatalogOpen || "all";
       showCatalog({ source: catalogTrigger });
       return;
     }

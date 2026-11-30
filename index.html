@@ -18,7 +18,8 @@
   <link rel="preload" href="/assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/site.css?v=20260922-1">
-  <link rel="stylesheet" href="/assets/css/pages/home.css?v=20260922-8">
+  <link rel="stylesheet" href="/assets/css/pages/forms.css">
+  <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261130-1">
   <link rel="stylesheet" href="/assets/css/pages/case-overlay.css?v=20260922-3">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"Expertise Marketing Promocional","url":"https://www.expertisegroup.com.br/","logo":"https://www.expertisegroup.com.br/assets/logo.svg","email":"contato@expertisegroup.com.br","telephone":"+55 11 3053-5555","address":{"@type":"PostalAddress","streetAddress":"Rua Luís Góis, 439","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/expertisegroup/","https://www.facebook.com/aexpertisegroup","https://www.linkedin.com/company/expertise-marketing-promocional"]}
@@ -89,7 +90,10 @@
         </div>
         <div class="hero-bottom">
           <div class="hero-statement"><p>Somos uma agência criativa</p><p>Especializada em experiências.</p></div>
-          <a class="button button--dark hero-cta" href="#expertises">Explore nossas experiências ↗</a>
+          <div class="hero-actions">
+            <a class="button button--dark hero-cta" href="#expertises">Explore nossas experiências <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#formulario-contato">Pedir um orçamento</a>
+          </div>
         </div>
       </div>
     </section>
@@ -97,7 +101,7 @@
       <div class="proof-strip" role="group" aria-label="N&uacute;meros da Expertise">
         <div class="proof-item">
           <img class="proof-icon" src="assets/icons/icon-clock.svg" alt="" aria-hidden="true" width="40" height="40">
-          <strong data-count="26" data-suffix="+">26+</strong>
+          <strong data-count="27" data-suffix="+">27+</strong>
           <span>Anos de experi&ecirc;ncia</span>
         </div>
         <div class="proof-item">
@@ -119,60 +123,117 @@
     </div>
 
     <!-- Projects -->
-    <section class="section projects motif-x motif-x--yellow" id="cases">
+    <section class="section projects motif-x motif-x--yellow" id="cases" aria-labelledby="cases-title">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="eyebrow" data-reveal="up">Projetos</span>
-            <h2 class="section-title" data-reveal="up" data-delay="1">Cases que viram <em>experi&ecirc;ncia.</em></h2>
+            <h2 class="section-title" id="cases-title" data-reveal="up" data-delay="1">Cases que viram <em>experiência.</em></h2>
           </div>
-          <p class="lead" data-reveal="up" data-delay="2">
-            Experi&ecirc;ncias reais criadas para marcas que precisam transformar eventos, trade, incentivo e ativa&ccedil;&otilde;es em mem&oacute;ria.
-          </p>
+          <div class="projects-intro">
+            <p class="lead">Experiências reais criadas para marcas que precisam transformar eventos, trade, incentivo e ativações em memória.</p>
+            <button class="button button--secondary" type="button" data-case-catalog-open aria-haspopup="dialog">Explorar os 29 cases <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
 
-        <div class="projects-gallery" role="group" aria-label="Galeria de cases">
-          <a class="case-card case-card--link" data-reveal="up" data-case-overlay href="/?case=convencao-adium#cases" aria-labelledby="home-adium-case-title">
-            <div class="case-card-media"><img src="/assets/images/cases/material/adium/cover.webp" alt="Plenária da Convenção Adium" loading="lazy" decoding="async" width="2400" height="1600"></div>
-            <div class="case-card-meta"><span class="case-category">Eventos</span><h3 class="case-name" id="home-adium-case-title">Convenção Adium</h3></div>
+        <div class="projects-gallery" id="cases-em-destaque" role="region" aria-roledescription="carrossel" aria-label="Cases em destaque" tabindex="0">
+          <a class="case-card" data-case-overlay href="/?case=convencao-adium#cases" aria-label="Ver case Convenção Adium">
+            <div class="case-card-media">
+              <img src="/assets/images/cases/material/adium/cover.webp" alt="Plenária da Convenção Adium" width="2400" height="1600" loading="lazy" decoding="async">
+            </div>
+            <div class="case-card-meta">
+              <span class="case-category">Eventos</span>
+              <h3 class="case-name" id="home-adium-case-title">Convenção Adium</h3>
+              <p>Uma convenção de vendas inspirada no esporte e na força das conquistas coletivas.</p>
+              <span class="case-card-cta">Ver case completo <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
-
-          <a class="case-card case-card--link" data-reveal="up" data-case-overlay href="/?case=portal-leve-mais-nestle#cases" aria-labelledby="home-leve-mais-case-title">
-            <div class="case-card-media"><img src="/assets/images/cases/material/portal-leve-mais/gallery-02.webp" alt="Portal Leve Mais Nestlé no ponto de venda" loading="lazy" decoding="async" width="899" height="1220"></div>
-            <div class="case-card-meta"><span class="case-category">Trade</span><h3 class="case-name" id="home-leve-mais-case-title">Portal Leve Mais Nestlé</h3></div>
+          <a class="case-card" data-case-overlay href="/?case=portal-leve-mais-nestle#cases" aria-label="Ver case Portal Leve Mais Nestlé">
+            <div class="case-card-media">
+              <img src="/assets/images/cases/material/portal-leve-mais/gallery-02.webp" alt="Portal Leve Mais Nestlé no ponto de venda" width="899" height="1220" loading="lazy" decoding="async">
+            </div>
+            <div class="case-card-meta">
+              <span class="case-category">Trade</span>
+              <h3 class="case-name" id="home-leve-mais-case-title">Portal Leve Mais Nestlé</h3>
+              <p>Uma entrada de alto impacto para organizar o portfólio e convidar o shopper à descoberta.</p>
+              <span class="case-card-cta">Ver case completo <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
-
-          <a class="case-card case-card--link" data-reveal="up" data-case-overlay href="/?case=vivo-rio-pro-wsl#cases" aria-labelledby="home-wsl-case-title">
-            <div class="case-card-media"><img src="/assets/images/cases/material/vivo-rio-pro-wsl/gallery-03.webp" alt="Ativação Vivo com o público no Rio Pro" loading="lazy" decoding="async" width="1769" height="2400"></div>
-            <div class="case-card-meta"><span class="case-category">Ativação esportiva</span><h3 class="case-name" id="home-wsl-case-title">Vivo Rio Pro</h3></div>
+          <a class="case-card" data-case-overlay href="/?case=vivo-rio-pro-wsl#cases" aria-label="Ver case Vivo Rio Pro">
+            <div class="case-card-media">
+              <img src="/assets/images/cases/material/vivo-rio-pro-wsl/gallery-03.webp" alt="Ativação Vivo com o público no Rio Pro" width="1769" height="2400" loading="lazy" decoding="async">
+            </div>
+            <div class="case-card-meta">
+              <span class="case-category">Ativação esportiva</span>
+              <h3 class="case-name" id="home-wsl-case-title">Vivo Rio Pro</h3>
+              <p>Um espaço proprietário que levou a Vivo e a OVVI para dentro do lifestyle do surfe.</p>
+              <span class="case-card-cta">Ver case completo <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
-
-          <a class="case-card case-card--link" data-reveal="up" data-case-overlay href="/?case=adrenalina-amazonia#cases" aria-labelledby="home-amazonia-case-title">
-            <div class="case-card-media"><img src="/assets/images/cases/material/amazonia/cover.webp" alt="Viagem de incentivo Volkswagen pela Amazônia" loading="lazy" decoding="async" width="2400" height="1456"></div>
-            <div class="case-card-meta"><span class="case-category">Viagem de incentivo</span><h3 class="case-name" id="home-amazonia-case-title">VW Adrenalina Amazônia</h3></div>
+          <a class="case-card" data-case-overlay href="/?case=adrenalina-amazonia#cases" aria-label="Ver case VW Adrenalina Amazônia">
+            <div class="case-card-media">
+              <img src="/assets/images/cases/material/amazonia/cover.webp" alt="Viagem de incentivo Volkswagen pela Amazônia" width="2400" height="1456" loading="lazy" decoding="async">
+            </div>
+            <div class="case-card-meta">
+              <span class="case-category">Viagem de incentivo</span>
+              <h3 class="case-name" id="home-amazonia-case-title">VW Adrenalina Amazônia</h3>
+              <p>Uma jornada de reconhecimento navegando por um dos cenários mais extraordinários do Brasil.</p>
+              <span class="case-card-cta">Ver case completo <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
-
-          <a class="case-card case-card--link" data-reveal="up" data-case-overlay href="/?case=terra-verao#cases" aria-labelledby="home-terra-verao-case-title">
-            <div class="case-card-media"><img src="/assets/images/cases/material/terra-verao/cover.webp" alt="Circuito Terra Verão no Parque Villa-Lobos" loading="lazy" decoding="async" width="2048" height="1365"></div>
-            <div class="case-card-meta"><span class="case-category">Ativação de marca</span><h3 class="case-name" id="home-terra-verao-case-title">Terra Verão</h3></div>
+          <a class="case-card" data-case-overlay href="/?case=terra-verao#cases" aria-label="Ver case Terra Verão">
+            <div class="case-card-media">
+              <img src="/assets/images/cases/material/terra-verao/cover.webp" alt="Circuito Terra Verão no Parque Villa-Lobos" width="2048" height="1365" loading="lazy" decoding="async">
+            </div>
+            <div class="case-card-meta">
+              <span class="case-category">Ativação de marca</span>
+              <h3 class="case-name" id="home-terra-verao-case-title">Terra Verão</h3>
+              <p>Os pilares editoriais do Terra transformados em um circuito gratuito de experiências reais.</p>
+              <span class="case-card-cta">Ver case completo <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
-
-          <a class="case-card case-card--link" data-reveal="up" data-case-overlay href="/?case=missao-possivel-bradesco#cases" aria-labelledby="home-missao-case-title">
-            <div class="case-card-media"><img src="/assets/images/cases/material/missao-possivel/cover.webp" alt="Campanha de incentivo Missão Possível" loading="lazy" decoding="async" width="1479" height="870"></div>
-            <div class="case-card-meta"><span class="case-category">Incentivo</span><h3 class="case-name" id="home-missao-case-title">Missão Possível</h3></div>
+          <a class="case-card" data-case-overlay href="/?case=missao-possivel-bradesco#cases" aria-label="Ver case Missão Possível">
+            <div class="case-card-media">
+              <img src="/assets/images/cases/material/missao-possivel/cover.webp" alt="Campanha de incentivo Missão Possível" width="1479" height="870" loading="lazy" decoding="async">
+            </div>
+            <div class="case-card-meta">
+              <span class="case-category">Incentivo</span>
+              <h3 class="case-name" id="home-missao-case-title">Missão Possível</h3>
+              <p>Metas viraram missões em uma narrativa gamificada com impacto direto no desempenho.</p>
+              <span class="case-card-cta">Ver case completo <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
-
-          <a class="case-card case-card--link" data-reveal="up" data-case-overlay href="/?case=tuk-tuk-maggi#cases" aria-labelledby="home-tuktuk-case-title">
-            <div class="case-card-media"><img src="/assets/images/cases/material/tuk-tuk-maggi/gallery-02.webp" alt="Ativação itinerante Tuk Tuk Maggi" loading="lazy" decoding="async" width="1100" height="900"></div>
-            <div class="case-card-meta"><span class="case-category">Trade</span><h3 class="case-name" id="home-tuktuk-case-title">Tuk Tuk Maggi</h3></div>
+          <a class="case-card" data-case-overlay href="/?case=tuk-tuk-maggi#cases" aria-label="Ver case Tuk Tuk Maggi">
+            <div class="case-card-media">
+              <img src="/assets/images/cases/material/tuk-tuk-maggi/gallery-02.webp" alt="Ativação itinerante Tuk Tuk Maggi" width="1100" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="case-card-meta">
+              <span class="case-category">Trade</span>
+              <h3 class="case-name" id="home-tuktuk-case-title">Tuk Tuk Maggi</h3>
+              <p>Uma ação de inverno sobre rodas, feita de degustação, conversa e afeto.</p>
+              <span class="case-card-cta">Ver case completo <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
-
-          <a class="case-card case-card--link" data-reveal="up" data-case-overlay href="/?case=amizade-que-vale#cases" aria-labelledby="home-amizade-case-title">
-            <div class="case-card-media"><img src="/assets/images/cases/material/amizade-que-vale/cover.webp" alt="Campanha Volkswagen Amizade que Vale Mais" loading="lazy" decoding="async" width="1697" height="2400"></div>
-            <div class="case-card-meta"><span class="case-category">Promoção</span><h3 class="case-name" id="home-amizade-case-title">Amizade que Vale Mais</h3></div>
+          <a class="case-card" data-case-overlay href="/?case=amizade-que-vale#cases" aria-label="Ver case Amizade que Vale Mais">
+            <div class="case-card-media">
+              <img src="/assets/images/cases/material/amizade-que-vale/cover.webp" alt="Campanha Volkswagen Amizade que Vale Mais" width="1697" height="2400" loading="lazy" decoding="async">
+            </div>
+            <div class="case-card-meta">
+              <span class="case-category">Promoção</span>
+              <h3 class="case-name" id="home-amizade-case-title">Amizade que Vale Mais</h3>
+              <p>Uma promoção nacional de pós-vendas que transformou compras em chances de ganhar junto.</p>
+              <span class="case-card-cta">Ver case completo <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
         </div>
-        <div class="projects-action"><span>Da ideia à experiência. Do começo ao fim.</span><button class="button button--secondary" type="button" data-case-catalog-open aria-haspopup="dialog" aria-controls="case-overlay">Explorar 29 cases ↗</button></div>
+        <div class="projects-action">
+          <a class="button button--secondary" href="#formulario-contato">Planejar um projeto</a>
+          <div class="projects-controls" data-case-controls hidden>
+            <span class="projects-position" aria-live="polite" aria-atomic="true" data-case-position></span>
+            <button type="button" data-case-prev aria-label="Cases anteriores" aria-controls="cases-em-destaque"><span aria-hidden="true">←</span></button>
+            <button type="button" data-case-next aria-label="Próximos cases" aria-controls="cases-em-destaque"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -217,14 +278,14 @@
 
           </div>
           <p class="lead" data-reveal="up" data-delay="2">
-            Somos uma ag&ecirc;ncia de live marketing com mais de 26 anos de hist&oacute;ria. Ao longo de nossa trajet&oacute;ria, constru&iacute;mos conex&otilde;es entre marcas e pessoas atrav&eacute;s de eventos, conven&ccedil;&otilde;es, ativa&ccedil;&otilde;es, promo&ccedil;&otilde;es, gerenciamento de equipes de trade, viagens de incentivo e campanhas de incentivo que unem estrat&eacute;gia, criatividade e execu&ccedil;&atilde;o impec&aacute;vel.
+            Somos uma ag&ecirc;ncia de live marketing com mais de 27 anos de hist&oacute;ria. Ao longo de nossa trajet&oacute;ria, constru&iacute;mos conex&otilde;es entre marcas e pessoas atrav&eacute;s de eventos, conven&ccedil;&otilde;es, ativa&ccedil;&otilde;es, promo&ccedil;&otilde;es, gerenciamento de equipes de trade, viagens de incentivo e campanhas de incentivo que unem estrat&eacute;gia, criatividade e execu&ccedil;&atilde;o impec&aacute;vel.
           </p>
         </div>
       </div>
     </section>
 
     <!-- Business -->
-    <section class="section business motif-x motif-x--bottom" id="expertises">
+    <section class="section business" id="expertises">
       <div class="business-intro">
         <div class="container">
           <div>
@@ -236,7 +297,7 @@
           </div>
           <div class="business-callout" data-reveal="up">
             <div class="business-diagram">
-              <img src="/assets/images/decor/expertise-units-diagram.svg?v=20260922-3" alt="" aria-hidden="true" width="600" height="580">
+              <img src="/assets/images/decor/expertise-units-diagram.svg?v=20261130-1" alt="" aria-hidden="true" width="600" height="580">
               <span class="business-diagram__label business-diagram__label--trade">Trade</span>
               <span class="business-diagram__label business-diagram__label--eventos">Eventos</span>
               <span class="business-diagram__label business-diagram__label--incentivo">Incentivo</span>
@@ -248,52 +309,66 @@
       </div>
 
       <div class="business-cards">
+        <div class="business-pattern" aria-hidden="true"></div>
         <div class="container">
-        <div class="unit-list">
-          <article class="unit-card" data-reveal="up">
-            <span class="unit-number">01</span>
-            <div class="unit-heading"><img src="assets/icons/icon-sun.svg" alt="" aria-hidden="true" width="58" height="52"><h3>Eventos</h3></div>
-            <div class="unit-description"><p>Da concep&ccedil;&atilde;o criativa &agrave; execu&ccedil;&atilde;o impec&aacute;vel, criamos projetos estrat&eacute;gicos, inovadores e com excel&ecirc;ncia operacional.</p><div class="unit-tags">
-                <span>Conven&ccedil;&otilde;es</span>
-                <span>Lan&ccedil;amentos</span>
-                <span>Brand experience</span>
-                <span>Estandes</span>
-              </div><a class="button secondary" href="#cases">Ver cases</a></div>
-          </article>
-
-          <article class="unit-card" data-reveal="up" data-delay="1">
-            <span class="unit-number">02</span>
-            <div class="unit-heading"><img src="assets/icons/icon-cart.svg" alt="" aria-hidden="true" width="49" height="40"><h3>Trade</h3></div>
-            <div class="unit-description"><p>Criamos e ativamos estrat&eacute;gias de trade marketing para aumentar convers&atilde;o, garantir visibilidade e aproximar marcas do consumidor.</p><div class="unit-tags">
-                <span>PDV</span>
-                <span>Merchandising</span>
-                <span>Degusta&ccedil;&atilde;o</span>
-                <span>Promo&ccedil;&otilde;es</span>
-              </div><a class="button secondary" href="#cases">Ver cases</a></div>
-          </article>
-
-          <article class="unit-card" data-reveal="up" data-delay="2">
-            <span class="unit-number">03</span>
-            <div class="unit-heading unit-heading--long"><img src="assets/icons/icon-truck.svg" alt="" aria-hidden="true" width="48" height="34"><h3>Viagens de Incentivo &amp; Log&iacute;stica</h3></div>
-            <div class="unit-description"><p>Elaboramos roteiros nacionais e internacionais, unindo experi&ecirc;ncia, inova&ccedil;&atilde;o e excel&ecirc;ncia em cada etapa.</p><div class="unit-tags">
-                <span>Roteiros</span>
-                <span>Hospedagem</span>
-                <span>ESG</span>
-                <span>Opera&ccedil;&atilde;o</span>
-              </div><a class="button secondary" href="#cases">Ver cases</a></div>
-          </article>
-
-          <article class="unit-card" data-reveal="up" data-delay="3">
-            <span class="unit-number">04</span>
-            <div class="unit-heading"><img src="assets/icons/icon-gift.svg" alt="" aria-hidden="true" width="33" height="34"><h3>Incentivo</h3></div>
-            <div class="unit-description"><p>Planejamos campanhas de incentivo com jornadas de engajamento, premia&ccedil;&atilde;o e gest&atilde;o de performance do in&iacute;cio ao fim.</p><div class="unit-tags">
-                <span>Campanhas</span>
-                <span>Engajamento</span>
-                <span>Premia&ccedil;&atilde;o</span>
-                <span>Performance</span>
-              </div><a class="button secondary" href="#cases">Ver cases</a></div>
-          </article>
-        </div>
+          <div class="unit-list">
+            <article class="unit-card" id="unidade-eventos" aria-labelledby="titulo-eventos">
+              <span class="unit-number" aria-hidden="true">01</span>
+              <div class="unit-description">
+                <h3 id="titulo-eventos">Eventos</h3>
+                <p>Da concepção criativa à execução impecável, entregamos experiências presenciais com estratégia, controle operacional e consistência de marca.</p>
+                <div class="unit-tags">
+                  <span>Convenções</span>
+                  <span>Lançamentos</span>
+                  <span>Brand experience</span>
+                  <span>Estandes</span>
+                </div>
+              </div>
+              <a class="button unit-action" href="#home-adium-case-title" data-case-catalog-open="eventos" aria-haspopup="dialog" aria-label="Ver como a Expertise atua em Eventos">Ver como</a>
+            </article>
+            <article class="unit-card" id="unidade-trade" aria-labelledby="titulo-trade">
+              <span class="unit-number" aria-hidden="true">02</span>
+              <div class="unit-description">
+                <h3 id="titulo-trade">Trade</h3>
+                <p>Criamos e ativamos estratégias de trade marketing para aumentar conversão, garantir visibilidade e aproximar marcas do consumidor.</p>
+                <div class="unit-tags">
+                  <span>PDV</span>
+                  <span>Merchandising</span>
+                  <span>Degustação</span>
+                  <span>Promoções</span>
+                </div>
+              </div>
+              <a class="button unit-action" href="#home-leve-mais-case-title" data-case-catalog-open="trade" aria-haspopup="dialog" aria-label="Ver como a Expertise atua em Trade">Ver como</a>
+            </article>
+            <article class="unit-card" id="unidade-viagens" aria-labelledby="titulo-viagens">
+              <span class="unit-number" aria-hidden="true">03</span>
+              <div class="unit-description">
+                <h3 id="titulo-viagens">Viagens de Incentivo &amp; Logística</h3>
+                <p>Elaboramos roteiros nacionais e internacionais, cuidando da experiência, da economia e da logística em cada etapa.</p>
+                <div class="unit-tags">
+                  <span>Roteiros</span>
+                  <span>Hospedagem</span>
+                  <span>ESG</span>
+                  <span>Operação</span>
+                </div>
+              </div>
+              <a class="button unit-action" href="#home-amazonia-case-title" data-case-catalog-open="viagens" aria-haspopup="dialog" aria-label="Ver como a Expertise atua em Viagens de Incentivo &amp; Logística">Ver como</a>
+            </article>
+            <article class="unit-card" id="unidade-incentivo" aria-labelledby="titulo-incentivo">
+              <span class="unit-number" aria-hidden="true">04</span>
+              <div class="unit-description">
+                <h3 id="titulo-incentivo">Incentivo</h3>
+                <p>Planejamos campanhas de incentivo com plataforma própria, catálogo de premiação e gestão de performance do início ao fim.</p>
+                <div class="unit-tags">
+                  <span>Campanhas</span>
+                  <span>Engajamento</span>
+                  <span>Premiação</span>
+                  <span>Performance</span>
+                </div>
+              </div>
+              <a class="button unit-action" href="#home-missao-case-title" data-case-catalog-open="incentivo" aria-haspopup="dialog" aria-label="Ver como a Expertise atua em Incentivo">Ver como</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -360,6 +435,7 @@
             </div>
           </div>
         </div>
+        <a class="button button--dark section-action" href="#formulario-contato">Conversar sobre minha marca <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -428,6 +504,7 @@
             </div>
           </article>
         </div>
+        <a class="button secondary section-action" href="/blog/">Ver todos os artigos <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -436,39 +513,40 @@
       <div class="container faq-grid">
         <div class="faq-copy">
           <span class="eyebrow" data-reveal="up">FAQ</span>
-          <h2 class="section-title" data-reveal="up" data-delay="1">Perguntas frequentes.</h2>
+          <h2 class="section-title" data-reveal="up" data-delay="1">Perguntas <em>frequentes.</em></h2>
           <p class="lead" data-reveal="up" data-delay="2">
             Tire d&uacute;vidas sobre como a Expertise cria, produz e executa experi&ecirc;ncias para marcas.
           </p>
+          <a class="button button--secondary section-action" href="#formulario-contato">Tirar outra dúvida <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div data-reveal="up" data-delay="2">
+        <div class="faq-list" data-reveal="up" data-delay="2">
           <details open>
-            <summary>Quais servi&ccedil;os a Expertise oferece? <span class="summary-icon">+</span></summary>
+            <summary class="faq-question"><span class="faq-number" aria-hidden="true">01</span><span>Quais servi&ccedil;os a Expertise oferece?</span><span class="summary-icon" aria-hidden="true">+</span></summary>
             <div class="faq-answer">
               <p>Eventos, trade marketing, viagens de incentivo, log&iacute;stica, campanhas de incentivo, ativa&ccedil;&otilde;es e projetos integrados.</p>
             </div>
           </details>
           <details>
-            <summary>Como posso solicitar um or&ccedil;amento? <span class="summary-icon">+</span></summary>
+            <summary class="faq-question"><span class="faq-number" aria-hidden="true">02</span><span>Como posso solicitar um or&ccedil;amento?</span><span class="summary-icon" aria-hidden="true">+</span></summary>
             <div class="faq-answer">
-              <p>Entre em contato pela página de contato ou pelo e-mail comercial. O time seguirá com as perguntas de briefing e os próximos passos.</p>
+              <p>Fale com o time pelo <a href="mailto:contato@expertisegroup.com.br">e-mail comercial</a>. O time seguirá com as perguntas de briefing e os próximos passos.</p>
             </div>
           </details>
           <details>
-            <summary>Voc&ecirc;s atuam em todo o Brasil? <span class="summary-icon">+</span></summary>
+            <summary class="faq-question"><span class="faq-number" aria-hidden="true">03</span><span>Voc&ecirc;s atuam em todo o Brasil?</span><span class="summary-icon" aria-hidden="true">+</span></summary>
             <div class="faq-answer">
               <p>Sim. A opera&ccedil;&atilde;o atende projetos nacionais e tamb&eacute;m demandas internacionais, de acordo com o escopo e objetivo do cliente.</p>
             </div>
           </details>
           <details>
-            <summary>A Expertise desenvolve projetos personalizados? <span class="summary-icon">+</span></summary>
+            <summary class="faq-question"><span class="faq-number" aria-hidden="true">04</span><span>A Expertise desenvolve projetos personalizados?</span><span class="summary-icon" aria-hidden="true">+</span></summary>
             <div class="faq-answer">
               <p>Sim. Cada proposta &eacute; criada a partir dos objetivos, p&uacute;blico, contexto e restri&ccedil;&otilde;es operacionais de cada marca.</p>
             </div>
           </details>
           <details>
-            <summary>A ag&ecirc;ncia tamb&eacute;m cuida da log&iacute;stica? <span class="summary-icon">+</span></summary>
+            <summary class="faq-question"><span class="faq-number" aria-hidden="true">05</span><span>A ag&ecirc;ncia tamb&eacute;m cuida da log&iacute;stica?</span><span class="summary-icon" aria-hidden="true">+</span></summary>
             <div class="faq-answer">
               <p>Sim. O planejamento inclui opera&ccedil;&atilde;o, fornecedores, transporte, hospedagem, montagem, gest&atilde;o de equipe e execu&ccedil;&atilde;o completa.</p>
             </div>
@@ -477,27 +555,48 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section cta motif-x motif-x--bottom" id="contato">
+  </main>
+
+  <footer class="footer">
+    <section class="section cta motif-x motif-x--bottom" id="contato" aria-labelledby="contato-title">
       <img class="organic-deco" src="assets/images/decor/decor-cta-blob.svg" alt="" aria-hidden="true" width="804" height="701">
-      <div class="container">
+      <div class="container contact-layout">
         <div class="cta-panel">
           <span class="eyebrow" data-reveal="up">Vamos sair do comum?</span>
-          <h2 class="section-title" data-reveal="up" data-delay="1">Vamos criar a próxima <em>experiência</em> da sua marca?</h2>
-          <p class="lead" data-reveal="up" data-delay="2">
-            Nossa equipe est&aacute; pronta para transformar ideias em experi&ecirc;ncias reais, do conceito &agrave; execu&ccedil;&atilde;o.
-          </p>
-          <div class="cta-actions" data-reveal="up" data-delay="3">
-            <a class="button" href="mailto:contato@expertisegroup.com.br?subject=Novo%20projeto">Iniciar um projeto</a>
+          <h2 class="section-title" id="contato-title" data-reveal="up" data-delay="1">Vamos criar a próxima <em>experiência</em> da sua marca?</h2>
+          <p class="lead">Nossa equipe está pronta para transformar ideias em experiências reais, do conceito à execução.</p>
+          <div class="cta-actions">
+            <a class="button" href="mailto:contato@expertisegroup.com.br?subject=Novo%20projeto">Falar por e-mail <span aria-hidden="true">↗</span></a>
             <a class="button secondary" href="tel:+551130535555">+55&nbsp;11&nbsp;3053&#8209;5555</a>
           </div>
         </div>
+        <form class="preview-form contact-form" id="formulario-contato" aria-labelledby="formulario-titulo" aria-describedby="formulario-nota" method="dialog" novalidate data-preview-form tabindex="-1">
+          <h3 id="formulario-titulo">Conte sobre o projeto</h3>
+          <div class="form-field">
+            <label for="briefing-nome">Nome</label>
+            <input type="text" id="briefing-nome" name="nome" autocomplete="name" required aria-describedby="erro-nome">
+            <span class="field-error" id="erro-nome" aria-live="polite"></span>
+          </div>
+          <div class="form-field">
+            <label for="briefing-email">E-mail</label>
+            <input type="email" id="briefing-email" name="email" autocomplete="email" required aria-describedby="erro-email">
+            <span class="field-error" id="erro-email" aria-live="polite"></span>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="briefing-empresa">Empresa <span>(opcional)</span></label>
+            <input type="text" id="briefing-empresa" name="empresa" autocomplete="organization">
+          </div>
+          <div class="form-field form-field--full">
+            <label for="briefing-mensagem">Sobre o projeto</label>
+            <textarea id="briefing-mensagem" name="mensagem" rows="3" required aria-describedby="erro-mensagem"></textarea>
+            <span class="field-error" id="erro-mensagem" aria-live="polite"></span>
+          </div>
+          <p class="form-preview-note" id="formulario-nota">Formulário de demonstração. Para enviar seu briefing, <a href="mailto:contato@expertisegroup.com.br?subject=Novo%20projeto">fale por e-mail</a>.</p>
+          <div class="form-actions"><button class="button button--dark" type="submit">Validar briefing <span aria-hidden="true">↗</span></button></div>
+          <p class="form-status" role="status" data-form-status tabindex="-1" hidden></p>
+        </form>
       </div>
     </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -523,10 +622,10 @@
         <div>
           <h2 class="footer-heading">Serviços</h2>
           <ul><li><a href="#expertises">Todos os serviços</a></li>
-            <li><a href="#expertises">Eventos</a></li>
-            <li><a href="#expertises">Trade</a></li>
-            <li><a href="#expertises">Viagens &amp; Logística</a></li>
-            <li><a href="#expertises">Incentivo</a></li>
+            <li><a href="#unidade-eventos">Eventos</a></li>
+            <li><a href="#unidade-trade">Trade</a></li>
+            <li><a href="#unidade-viagens">Viagens &amp; Logística</a></li>
+            <li><a href="#unidade-incentivo">Incentivo</a></li>
           </ul>
         </div>
 
@@ -551,8 +650,9 @@
   </footer>
 
   <script src="/assets/js/site.js?v=20260922-3" defer></script>
-  <script src="/assets/js/home.js?v=20260922-1" defer></script>
+  <script src="/assets/js/home.js?v=20261130-1" defer></script>
+  <script src="/assets/js/forms.js?v=20261130-1" defer></script>
   <script src="/assets/js/case-catalog.js?v=20260922-3" defer></script>
-  <script src="/assets/js/case-overlay.js?v=20260922-3" defer></script>
+  <script src="/assets/js/case-overlay.js?v=20261130-1" defer></script>
 </body>
 </html>
