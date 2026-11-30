@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/site.css?v=20260922-1">
   <link rel="stylesheet" href="/assets/css/pages/forms.css">
-  <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261130-2">
+  <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261130-3">
   <link rel="stylesheet" href="/assets/css/pages/case-overlay.css?v=20260922-3">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"Expertise Marketing Promocional","url":"https://www.expertisegroup.com.br/","logo":"https://www.expertisegroup.com.br/assets/logo.svg","email":"contato@expertisegroup.com.br","telephone":"+55 11 3053-5555","address":{"@type":"PostalAddress","streetAddress":"Rua Luís Góis, 439","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/expertisegroup/","https://www.facebook.com/aexpertisegroup","https://www.linkedin.com/company/expertise-marketing-promocional"]}
@@ -518,27 +518,37 @@
     </section>
 
     <!-- Business -->
-    <section class="section business" id="expertises">
+    <section class="section business" id="expertises" aria-labelledby="business-title">
       <div class="business-intro">
-        <div class="container">
-          <div>
-            <span class="eyebrow" data-reveal="up">Estrutura</span>
-            <h2 class="section-title" data-reveal="up" data-delay="1"><span class="business-four">4</span> unidades de <em>negócios</em> independentes.</h2>
-            <p class="lead" data-reveal="up" data-delay="2">
-              Na Expertise, acreditamos que grandes resultados nascem de uma estrat&eacute;gia criativa diferenciada. Para tornar essa vis&atilde;o realidade, nossa opera&ccedil;&atilde;o est&aacute; estruturada em 4 Unidades de Neg&oacute;cios independentes, cada uma com head pr&oacute;prio e equipes altamente especializadas.
-            </p>
-          </div>
-          <div class="business-callout" data-reveal="up">
-            <div class="business-diagram">
-              <img src="/assets/images/decor/expertise-units-diagram.svg?v=20261130-1" alt="" aria-hidden="true" width="600" height="580">
-              <span class="business-diagram__label business-diagram__label--trade">Trade</span>
-              <span class="business-diagram__label business-diagram__label--eventos">Eventos</span>
-              <span class="business-diagram__label business-diagram__label--incentivo">Incentivo</span>
-              <span class="business-diagram__label business-diagram__label--viagem">Viagem de incentivo &amp;<br>Logística de eventos</span>
-            </div>
-            <div class="business-callout__copy"><strong>Diferencial</strong><p>Unidades de negócios independentes, mas que podem atuar de forma integrada potencializando resultados.</p></div>
-          </div>
+        <div class="business-copy">
+          <span class="business-eyebrow">Estrutura</span>
+          <h2 class="business-title" id="business-title">
+            <span class="sr-only">4 unidades de negócios independentes.</span>
+            <img src="/assets/images/decor/expertises-titulo.svg" alt="" width="478" height="219">
+          </h2>
+          <p class="business-lead business-typeset">
+            <span>Na Expertise, acreditamos que grandes resultados nascem de uma estratégia criativa diferenciada. Para tornar essa visão realidade, nossa operação está estruturada em 4 Unidades de Negócios independentes, cada uma com head próprio e equipes altamente especializadas.</span>
+            <img src="/assets/images/decor/expertises-apresentacao.svg" alt="" aria-hidden="true" width="398" height="210" loading="lazy">
+          </p>
         </div>
+        <figure class="business-figure">
+          <div class="business-diagram" role="img" aria-label="Quatro círculos se sobrepõem. No alto, Viagem de Incentivo &amp; Logística. À esquerda, Eventos. À direita, Incentivo. Embaixo, Trade.">
+            <img class="business-diagram__line" src="/assets/images/decor/expertises-linha.svg" alt="" width="239" height="234" loading="lazy">
+            <img class="business-diagram__dot business-diagram__dot--center" src="/assets/images/decor/expertises-ponto.svg" alt="" width="7" height="7" loading="lazy">
+            <img class="business-diagram__dot business-diagram__dot--end" src="/assets/images/decor/expertises-ponto.svg" alt="" width="7" height="7" loading="lazy">
+            <img class="business-diagram__circles" src="/assets/images/decor/expertises-quatro-unidades.png" alt="" width="640" height="641" loading="lazy">
+            <img class="business-diagram__labels" src="/assets/images/decor/expertises-rotulos.svg" alt="" width="640" height="641" loading="lazy">
+            <img class="business-diagram__travel" src="/assets/images/decor/expertises-viagem.svg" alt="" width="100" height="14" loading="lazy">
+            <img class="business-diagram__logistics" src="/assets/images/decor/expertises-incentivo-logistica.svg" alt="" width="169" height="15" loading="lazy">
+          </div>
+          <figcaption class="business-note">
+            <img class="business-signature" src="/assets/images/decor/expertises-diferencial.svg" alt="Diferencial" width="169" height="38" loading="lazy">
+            <p class="business-typeset">
+              <span>Unidades de negócios independentes, mas que podem atuar de forma integrada potencializando resultados.</span>
+              <img src="/assets/images/decor/expertises-nota.svg" alt="" aria-hidden="true" width="213" height="48" loading="lazy">
+            </p>
+          </figcaption>
+        </figure>
       </div>
 
       <div class="business-cards">
