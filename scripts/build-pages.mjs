@@ -133,6 +133,7 @@ const publicEntries = [
   "sitemap.xml",
   "assets",
   "blog",
+  "cases/adrenalina-croacia/index.html",
 ];
 
 mkdirSync(outputDirectory, { recursive: true });
