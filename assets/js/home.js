@@ -67,6 +67,11 @@
     };
 
     projectFilters.hidden = false;
+    const categories = new Set(cards.flatMap((card) => card.dataset.categories.split(" ")));
+    buttons.forEach((button) => {
+      button.hidden = button.dataset.projectFilter !== "todos" && !categories.has(button.dataset.projectFilter);
+    });
+    showCategory("todos");
     buttons.forEach((button) => button.addEventListener("click", () => {
       moreProjects.open = true;
       showCategory(button.dataset.projectFilter);

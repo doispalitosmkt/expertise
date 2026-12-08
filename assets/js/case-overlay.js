@@ -11,6 +11,7 @@
     "a[href]",
     "button:not([disabled])",
     "iframe",
+    "video[controls]",
     "[tabindex]:not([tabindex='-1'])"
   ].join(",");
   const groupCopy = {
@@ -120,7 +121,7 @@
       const ratio = /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(entry?.ratio || "") ? entry.ratio : "4 / 3";
       const position = /^-?\d+(?:\.\d+)?%\s+-?\d+(?:\.\d+)?%$/.test(entry?.position || "") ? entry.position : "50% 50%";
       const span = ["wide", "half", "detail"].includes(entry?.span) ? entry.span : "half";
-      return { index, fit, ratio, position, span };
+      return { index, fit, ratio, position, span, alt: entry?.alt };
     };
 
     const heroEntries = Array.isArray(presentation.hero) && presentation.hero.length
@@ -146,20 +147,20 @@
 
   const coverMarkup = (item, presentation) => {
     const pairClass = presentation.hero.length > 1 ? " case-story__cover--pair" : "";
-    const hasPlayableVideo = /^[A-Za-z0-9_-]{11}$/.test(item.video || "");
+    const hasPlayableVideo = item.videoFile || /^[A-Za-z0-9_-]{11}$/.test(item.video || "");
     const heroMedia = presentation.hero.map((media, index) => {
       const alt = presentation.hero.length > 1
         ? `${item.title} — peça ${index + 1}`
         : `Imagem principal do case ${item.title}`;
       return `<div class="case-story__media${media.fit === "contain" ? " case-story__media--contain" : ""}" style="${mediaStyle(media)}">
-        <img src="${escapeHtml(sitePath(item.images[media.index]))}" alt="${escapeHtml(alt)}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ""} width="1800" height="1400">
+        <img src="${escapeHtml(sitePath(item.images[media.index]))}" alt="${escapeHtml(media.alt || alt)}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ""} width="1800" height="1400">
       </div>`;
     }).join("");
 
     return `<figure class="case-story__cover${pairClass}" data-case-cover>
       <div class="case-story__cover-grid">${heroMedia}</div>
       ${item.credit ? `<figcaption>${escapeHtml(item.credit)}</figcaption>` : ""}
-      ${hasPlayableVideo ? `<button class="case-story__video-button" type="button" data-case-video="${escapeHtml(item.video)}">
+      ${hasPlayableVideo ? `<button class="case-story__video-button" type="button" data-case-video>
         <span class="case-story__video-icon" aria-hidden="true">▶</span><span>Assistir ao filme</span>
       </button>` : ""}
     </figure>`;
@@ -177,9 +178,8 @@
       </div>
       <div class="case-story__gallery-grid">
         ${gallery.map((media, index) => {
-          const span = gallery.length === 2 ? "half" : media.span === "half" ? "wide" : media.span;
-          return `<figure class="${media.fit === "contain" ? "case-story__media--contain" : ""}" data-span="${span}" style="${mediaStyle(media)}">
-          <img src="${escapeHtml(sitePath(item.images[media.index]))}" alt="${escapeHtml(item.title)} — registro ${index + 2}" decoding="async" width="1600" height="1200">
+          return `<figure class="${media.fit === "contain" ? "case-story__media--contain" : ""}" data-span="${media.span}" style="${mediaStyle(media)}">
+          <img src="${escapeHtml(sitePath(item.images[media.index]))}" alt="${escapeHtml(media.alt || `${item.title} — registro ${index + 2}`)}" loading="lazy" decoding="async" width="1600" height="1200">
           ${item.credit ? `<figcaption>${escapeHtml(item.credit)}</figcaption>` : ""}
         </figure>`;
         }).join("")}
@@ -243,7 +243,7 @@
       <footer class="case-story__next">
         <a class="case-story__next-link" href="${caseUrl(nextCase.slug)}" data-case-overlay>
           <div class="case-story__next-media" style="${mediaStyle(nextMedia)}">
-            <img src="${escapeHtml(sitePath(nextCase.images[nextMedia.index]))}" alt="" loading="lazy" decoding="async" width="1200" height="900">
+            <img src="${escapeHtml(sitePath(nextCase.thumbnail || nextCase.images[nextMedia.index]))}" alt="" loading="lazy" decoding="async" width="1200" height="900">
           </div>
           <div class="case-story__next-copy">
             <span class="case-story__next-label">Próximo case · ${String(((currentIndex + 1) % cases.length) + 1).padStart(2, "0")}</span>
@@ -258,16 +258,27 @@
 
     const videoButton = overlayContent.querySelector("[data-case-video]");
     videoButton?.addEventListener("click", () => {
-      const videoId = videoButton.dataset.caseVideo;
       const cover = videoButton.closest("[data-case-cover]");
+      cover.classList.add("is-playing");
+      if (item.videoFile) {
+        const player = document.createElement("video");
+        player.src = sitePath(item.videoFile);
+        player.controls = true;
+        player.playsInline = true;
+        player.setAttribute("aria-label", `Filme do case ${item.title}`);
+        cover.append(player);
+        player.focus();
+        player.play().catch(() => {});
+        return;
+      }
       const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.video)}?autoplay=1&rel=0`;
       iframe.title = `Filme do case ${item.title}`;
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      cover?.append(iframe);
-      cover?.classList.add("is-playing");
+      cover.append(iframe);
+      iframe.focus();
     }, { once: true });
 
     activeCase = item;
@@ -363,16 +374,17 @@
 
   const catalogMarkup = () => {
     const filters = Object.entries(groupCopy).map(([key, group]) => {
-      const count = cases.filter((item) => item.nucleus === key).length;
+      const count = cases.filter((item) => (item.categories || [item.nucleus]).includes(key)).length;
+      if (!count) return "";
       return `<button type="button" data-case-catalog-filter="${escapeHtml(key)}" aria-pressed="false">${escapeHtml(group.title)} <span>${String(count).padStart(2, "0")}</span></button>`;
     }).join("");
 
     const cards = cases.map((item, index) => {
       const presentation = safePresentation(item);
       const media = presentation.hero[0];
-      return `<a class="case-catalog-card" href="${caseUrl(item.slug)}" data-case-overlay data-case-catalog-card data-nucleus="${escapeHtml(item.nucleus)}" aria-label="Abrir case ${escapeHtml(item.title)}">
+      return `<a class="case-catalog-card" href="${caseUrl(item.slug)}" data-case-overlay data-case-catalog-card data-nucleus="${escapeHtml((item.categories || [item.nucleus]).join(" "))}" aria-label="Abrir case ${escapeHtml(item.title)}">
         <div class="case-catalog-card__media" style="${mediaStyle(media)}">
-          <img src="${escapeHtml(sitePath(item.images[media.index]))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" width="1600" height="1200">
+          <img src="${escapeHtml(sitePath(item.thumbnail || item.images[media.index]))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" width="1600" height="1200">
           <span class="case-catalog-card__index">${String(index + 1).padStart(2, "0")}</span>
         </div>
         <div class="case-catalog-card__meta"><h3>${escapeHtml(item.title)}</h3><span>${escapeHtml(item.nucleusLabel || item.client || item.type)}</span></div>
@@ -385,7 +397,7 @@
         <div class="case-catalog-view__heading">
           <p>Portfólio completo · ${String(cases.length).padStart(2, "0")} projetos</p>
           <h2 class="case-catalog-view__title" id="case-catalog-title">Experiências para <em>explorar.</em></h2>
-          <span>Eventos, ativações, trade, incentivo e jornadas produzidas de ponta a ponta.</span>
+          <span>Convenções, ativações de marca e viagens de incentivo.</span>
         </div>
       </header>
       <div class="case-catalog-toolbar">
@@ -418,7 +430,7 @@
     const applyCatalogFilter = (value) => {
       let visible = 0;
       cards.forEach((card) => {
-        const show = value === "all" || card.dataset.nucleus === value;
+        const show = value === "all" || card.dataset.nucleus.split(" ").includes(value);
         card.hidden = !show;
         if (show) visible += 1;
       });
